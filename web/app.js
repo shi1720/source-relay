@@ -70,6 +70,7 @@ function render(report, prior = null) {
       + `Replay, revision ${after.revision}: ${actions[after.action]}${windowText(after)}.`;
   }
   $("record").textContent = `Audit report saved to Meko · run ${report.id}`;
+  $("printable-audit").href = `/api/run/${report.id}.audit.html`;
   $("download").href = `/api/run/${report.id}.audit.json`;
   $("result").hidden = false;
   $("replay").hidden = false;

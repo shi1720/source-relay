@@ -42,7 +42,7 @@ python3 serve.py
 
 Policy seeding waits for the local Meko context engine to be ready before uploading. If the engine fails to start, run `/path/to/meko/bin/meko status --verbose --data-dir "$relay_meko_dir"` to inspect its status.
 
-Open http://127.0.0.1:8897 and click **Run request** with sample L01 selected. The candidate qualifies for a 3-day extension under Birch revision 1. Expand **View cited policy passage** to see the source. Click **Index Birch revision 2**, then **Replay with latest policy**. The replay shows a 5-day extension and links to the original decision. Use **Saved decisions** to reopen either run. **Download audit with agent turns** retrieves the stored Meko artifact and each of its three saved conversation turns, with message IDs and timestamps. The export checks that each agent’s output matches the next handoff and that the final turn agrees with the saved decision and prior-run link.
+Open http://127.0.0.1:8897 and click **Run request** with sample L01 selected. The candidate qualifies for a 3-day extension under Birch revision 1. Expand **View cited policy passage** to see the source. Click **Index Birch revision 2**, then **Replay with latest policy**. The replay shows a 5-day extension and links to the original decision. Use **Saved decisions** to reopen either run. **Download printable audit** creates a standalone HTML report that opens offline. A replay export includes both decisions and their evidence. **Download audit JSON** retrieves the stored report and the current run's three saved conversation turns with message IDs and timestamps. Both exports verify the handoffs and the prior-run link against the Meko conversations.
 
 ## How the decision is recorded
 

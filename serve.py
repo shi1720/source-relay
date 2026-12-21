@@ -6,6 +6,7 @@ import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit
 
+from audit_page import render_audit_page
 from relay import ROOT, Relay, saved_state
 
 STATIC = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
@@ -56,9 +57,16 @@ class App(BaseHTTPRequestHandler):
         self.dispatch(urlsplit(self.path).path, data)
 
     def dispatch(self, path, data):
-        saved_run = re.fullmatch(r"/api/run/([a-f0-9]{12})(\.audit\.json|\.json)?", path)
+        saved_run = re.fullmatch(r"/api/run/([a-f0-9]{12})(\.audit\.(?:json|html)|\.json)?", path)
         try:
             if saved_run and data is None:
+                if saved_run[2] == ".audit.html":
+                    relay = Relay()
+                    audit = relay.audit(saved_run[1])
+                    original = relay.audit(audit["prior_run"]) if audit["prior_run"] else None
+                    self.respond(200, render_audit_page(audit, original), "text/html; charset=utf-8",
+                                 filename=f"relay-{saved_run[1]}-audit.html")
+                    return
                 if saved_run[2] == ".audit.json":
                     audit = Relay().audit(saved_run[1])
                     self.respond(200, json.dumps(audit, ensure_ascii=False, indent=2).encode(),
