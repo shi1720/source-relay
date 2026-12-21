@@ -4,6 +4,8 @@ Source Relay helps a library worker explain a decision about a reservation or a 
 
 Built for [ContextCon’s Show Your Work challenge](https://www.hackerearth.com/community/challenges/hackathon/contextcon-remember-everything/). Both branches, their policies, and all sample requests are fictional. The app records recommendations in the demo and has no connection to a library system.
 
+[Watch the 52-second demo](https://youtu.be/XNJrnruNsCs).
+
 ## Run locally
 
 You need Python 3.9 or newer, a current [llama.cpp release](https://github.com/ggml-org/llama.cpp/releases) with the `llama-server` command, and [Meko 1.20261215.0](https://github.com/yugabyte/meko/releases/tag/meko-v1.20261215.0). Download the Meko archive for your OS and CPU, verify its checksum against the release’s `SHA256SUMS`, and extract it. The tested setup used the official Darwin arm64 build.
