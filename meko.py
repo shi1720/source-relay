@@ -2,7 +2,8 @@
 
 import json
 import os
-from urllib.parse import urlparse
+import time
+from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 
@@ -28,6 +29,23 @@ class Meko:
     def from_environment(cls):
         return cls(os.environ.get("RELAY_MEKO_URL", "http://127.0.0.1:7792/mcp"),
                    os.environ.get("RELAY_MEKO_TOKEN", ""))
+
+    def wait_for_local_context(self):
+        if urlparse(self.endpoint).hostname not in {"localhost", "127.0.0.1", "::1"}:
+            return
+        headers = {"Accept": "application/json"}
+        if self.token:
+            headers["Authorization"] = f"Bearer {self.token}"
+        status_url = urljoin(self.endpoint, "api/v1/server")
+        deadline = time.monotonic() + 90
+        while True:
+            with urlopen(Request(status_url, headers=headers), timeout=5) as response:
+                state = json.load(response)["data"]["context_engine"]["state"]
+            if state == "ready":
+                return
+            if time.monotonic() >= deadline:
+                raise RuntimeError(f"Meko context engine did not become ready: {state}")
+            time.sleep(0.4)
 
     def request(self, method, params, notification=False):
         self.serial += 1

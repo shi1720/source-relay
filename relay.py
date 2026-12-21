@@ -93,6 +93,7 @@ class Relay:
                 raise RuntimeError("Set RELAY_DATAPACK_ID to the intended Meko datapack.")
             self.state["datapack"] = selected
             context = self.new_turn("librarian", "Library policy publication", "policy")
+        self.meko.wait_for_local_context()
         for name in files:
             if name in self.state["documents"]:
                 continue
