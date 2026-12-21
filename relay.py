@@ -196,6 +196,51 @@ class Relay:
     def get(self, run_id):
         return json.loads(self.read_report(run_id))
 
+    def audit(self, run_id):
+        report = self.get(run_id)
+        turns = [self.audit_turn(step, run_id) for step in report["steps"]]
+        intake, policy, review = turns
+        if (
+            intake["input"] != report["case"]["message"]
+            or intake["output"] != report["topic"]
+            or intake["output"] != policy["input"]
+            or policy["output"] != review["input"]
+            or json.loads(review["output"]) != report["decision"]
+            or review["prior_run"] != report["prior_run"]
+        ):
+            raise RuntimeError("The recorded agent handoffs do not match the saved decision.")
+        return {**report, "recorded_turns": turns}
+
+    def audit_turn(self, step, run_id):
+        scope = {field: step[field] for field in ("agent_id", "conversation_id", "datapack_id")}
+        conversation = self.tool("conversation_get", include_messages=True, limit=2, **scope)
+        matching = [
+            message for message in conversation.get("messages", [])
+            if (message.get("metadata") or {}).get("run_id") == run_id
+        ]
+        if (
+            conversation.get("id") != step["conversation_id"]
+            or conversation.get("agent_id") != step["agent_id"]
+            or len(matching) != 1
+        ):
+            raise RuntimeError(f"Meko could not verify the {step['agent']} turn.")
+        message = matching[0]
+        metadata = message["metadata"]
+        if (
+            metadata.get("candidates") != step.get("candidates")
+            or metadata.get("prompt_tokens") != step.get("tokens")
+        ):
+            raise RuntimeError(f"The recorded {step['agent']} evidence does not match the saved decision.")
+        return {
+            "agent": step["agent"],
+            "conversation_id": conversation["id"],
+            "message_id": message["message_id"],
+            "recorded_at": message["created_at"],
+            "input": message["input"],
+            "output": message["output"],
+            "prior_run": metadata.get("prior_run"),
+        }
+
     def replay(self, run_id):
         prior = self.get(run_id)
         return self.run(prior["case"], previous=run_id)

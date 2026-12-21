@@ -40,7 +40,7 @@ python3 relay.py seed
 python3 serve.py
 ```
 
-Open http://127.0.0.1:8897 and click **Run request** with sample L01 selected. The candidate qualifies for a 3-day extension under Birch revision 1. Expand **View cited policy passage** to see the source. Click **Index Birch revision 2**, then **Replay with latest policy**. The replay shows a 5-day extension and links to the original decision. Use **Saved decisions** to reopen either run. **Download audit JSON** retrieves the stored Meko artifact for the displayed run, including the original request and inputs, retrieval candidates, and agent conversation IDs.
+Open http://127.0.0.1:8897 and click **Run request** with sample L01 selected. The candidate qualifies for a 3-day extension under Birch revision 1. Expand **View cited policy passage** to see the source. Click **Index Birch revision 2**, then **Replay with latest policy**. The replay shows a 5-day extension and links to the original decision. Use **Saved decisions** to reopen either run. **Download audit with agent turns** retrieves the stored Meko artifact and each of its three saved conversation turns, with message IDs and timestamps. The export checks that each agent’s output matches the next handoff and that the final turn agrees with the saved decision and prior-run link.
 
 ## How the decision is recorded
 
@@ -57,7 +57,7 @@ The demo uses the standalone local Meko runtime and its storage. The build was t
 
 ## Evidence
 
-Run `python3 benchmark.py` before publishing Birch revision 2. To repeat the benchmark after a demo or previous benchmark, start Meko with a fresh data directory and set a fresh `RELAY_STATE_PATH`. The benchmark seeds the original policies, exercises all 12 checked-in fixtures, reads each report back from Meko, asserts three distinct agent conversations per fixture, and checks that replay preserves the original decision.
+Run `python3 benchmark.py` before publishing Birch revision 2. To repeat the benchmark after a demo or previous benchmark, start Meko with a fresh data directory and set a fresh `RELAY_STATE_PATH`. The benchmark seeds the original policies, exercises all 12 checked-in fixtures, retrieves each report and its recorded turns from Meko, verifies the handoffs and checks that replay preserves the original decision.
 
 [Run results](results.json) record 12 of 12 expected fixture outcomes. The recorded replay changed Birch revision 1’s 3-day extension to revision 2’s 5-day extension. All original and replayed requests are synthetic. The classifier prompt was adjusted using these fixtures, so this is a functional fixture check. Refer to staff on retrieval disagreement or when the rules call for manual handling.
 

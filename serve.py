@@ -56,9 +56,14 @@ class App(BaseHTTPRequestHandler):
         self.dispatch(urlsplit(self.path).path, data)
 
     def dispatch(self, path, data):
-        saved_run = re.fullmatch(r"/api/run/([a-f0-9]{12})(\.json)?", path)
+        saved_run = re.fullmatch(r"/api/run/([a-f0-9]{12})(\.audit\.json|\.json)?", path)
         try:
             if saved_run and data is None:
+                if saved_run[2] == ".audit.json":
+                    audit = Relay().audit(saved_run[1])
+                    self.respond(200, json.dumps(audit, ensure_ascii=False, indent=2).encode(),
+                                 "application/json", filename=f"relay-{saved_run[1]}-audit.json")
+                    return
                 if saved_run[2]:
                     self.respond(200, Relay().read_report(saved_run[1]), "application/json",
                                  filename=f"relay-{saved_run[1]}.json")

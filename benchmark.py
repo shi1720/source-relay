@@ -9,6 +9,18 @@ from relay import Relay
 ROOT = Path(__file__).resolve().parent
 
 
+def verify_audit(relay, report):
+    audit = relay.audit(report["id"])
+    turns = audit.pop("recorded_turns")
+    assert audit == report
+    assert [turn["agent"] for turn in turns] == ["Intake", "Policy", "Review"]
+    assert len({turn["message_id"] for turn in turns}) == 3
+    assert all(turn["message_id"] and turn["recorded_at"] for turn in turns)
+    assert turns[0]["input"] == report["case"]["message"]
+    assert json.loads(turns[-1]["output"]) == report["decision"]
+    assert turns[-1]["prior_run"] == report["prior_run"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / ".runtime" / "benchmark.json")
@@ -25,6 +37,7 @@ def main():
         decision = report["decision"]
         assert relay.get(report["id"]) == report
         assert len({step["conversation_id"] for step in report["steps"]}) == 3
+        verify_audit(relay, report)
         if first is None:
             first = report
         outcome = {"case": case["id"], "expected": case["expected"], "actual": decision["action"],
@@ -36,6 +49,8 @@ def main():
         raise SystemExit("The correction fixture was not classified as a hold extension.")
     relay.seed(correction=True)
     replay = relay.replay(first["id"])
+    verify_audit(relay, replay)
+    verify_audit(relay, first)
     change = {"prior_revision": first["decision"]["revision"], "prior_days": first["decision"]["days"],
               "replay_revision": replay["decision"]["revision"], "replay_days": replay["decision"]["days"],
               "trace_linked": replay["prior_run"] == first["id"],
