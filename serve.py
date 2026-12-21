@@ -13,11 +13,13 @@ STATIC = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/cs
 
 
 class App(BaseHTTPRequestHandler):
-    def respond(self, status, body, content_type):
+    def respond(self, status, body, content_type, filename=None):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(body)))
+        if filename:
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         self.end_headers()
         self.wfile.write(body)
 
@@ -54,9 +56,13 @@ class App(BaseHTTPRequestHandler):
         self.dispatch(urlsplit(self.path).path, data)
 
     def dispatch(self, path, data):
-        saved_run = re.fullmatch(r"/api/run/([a-f0-9]{12})", path)
+        saved_run = re.fullmatch(r"/api/run/([a-f0-9]{12})(\.json)?", path)
         try:
             if saved_run and data is None:
+                if saved_run[2]:
+                    self.respond(200, Relay().read_report(saved_run[1]), "application/json",
+                                 filename=f"relay-{saved_run[1]}.json")
+                    return
                 result = Relay().get(saved_run[1])
             elif path == "/api/run" and data is not None:
                 result = Relay().run(data)

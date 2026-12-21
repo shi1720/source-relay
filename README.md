@@ -40,7 +40,7 @@ python3 relay.py seed
 python3 serve.py
 ```
 
-Open http://127.0.0.1:8897 and click **Run request** with sample L01 selected. The candidate qualifies for a 3-day extension under Birch revision 1. Expand **View cited policy passage** to see the source. Click **Index Birch revision 2**, then **Replay with latest policy**. The replay shows a 5-day extension and links to the original decision. Use **Saved decisions** to reopen either run.
+Open http://127.0.0.1:8897 and click **Run request** with sample L01 selected. The candidate qualifies for a 3-day extension under Birch revision 1. Expand **View cited policy passage** to see the source. Click **Index Birch revision 2**, then **Replay with latest policy**. The replay shows a 5-day extension and links to the original decision. Use **Saved decisions** to reopen either run. **Download audit JSON** retrieves the stored Meko artifact for the displayed run, including the original request and inputs, retrieval candidates, and agent conversation IDs.
 
 ## How the decision is recorded
 

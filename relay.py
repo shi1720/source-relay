@@ -186,12 +186,15 @@ class Relay:
         save_state(self.state)
         return report
 
-    def get(self, run_id):
+    def read_report(self, run_id):
         location = dict(self.state["runs"][run_id])
         digest = location.pop("artifact")
         location.pop("case_id")
         artifact = self.tool("artifact_get", content_hash=digest, **location)
-        return json.loads(base64.b64decode(artifact["content_base64"]))
+        return base64.b64decode(artifact["content_base64"])
+
+    def get(self, run_id):
+        return json.loads(self.read_report(run_id))
 
     def replay(self, run_id):
         prior = self.get(run_id)

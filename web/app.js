@@ -29,11 +29,18 @@ function loadCase(example) {
 
 function render(report, prior = null) {
   current = report;
+  const facts = report.case;
   $("action").textContent = actions[report.decision.action];
   $("reason").textContent = report.decision.reason;
   $("revision").textContent = report.decision.revision === null ? "Manual review required" :
-    `${report.case.branch} policy · revision ${report.decision.revision}`;
+    `${facts.branch} policy · revision ${report.decision.revision}`;
+  $("recorded-request").open = false;
+  $("case-message").textContent = facts.message;
+  $("case-facts").textContent = `${facts.branch} · Days left: ${facts.days_remaining} · Extensions used: ${facts.extensions} · `
+    + `Renewals used: ${facts.renewals} · Another patron waiting: ${facts.waiting ? "Yes" : "No"}`;
   $("quote").textContent = report.source?.quote || "";
+  $("source-ids").textContent = report.source ?
+    `Document ${report.source.document_id} · Chunk ${report.source.chunk_id}` : "";
   $("source").hidden = !report.source;
   $("source").open = false;
   $("steps").replaceChildren(...report.steps.map(step => {
@@ -41,8 +48,17 @@ function render(report, prior = null) {
     const title = document.createElement("strong");
     const trace = document.createElement("small");
     title.textContent = `${step.agent} · ${step.tool}`;
-    trace.textContent = `Meko conversation ${step.conversation_id} · ${step.ms} ms`;
-    line.append(title, document.createElement("br"), document.createTextNode(step.output.replaceAll("_", " ")), trace);
+    trace.textContent = `Meko conversation ${step.conversation_id} · ${step.ms} ms`
+      + (step.tokens === undefined ? "" : ` · ${step.tokens} prompt tokens`);
+    const output = step.agent === "Intake" ? step.output.replaceAll("_", " ") : step.output;
+    line.append(title, document.createElement("br"), document.createTextNode(output), trace);
+    if (step.candidates) {
+      const retrieved = document.createElement("small");
+      const revisions = [...new Set(step.candidates.map(candidate => candidate.revision))].sort((a, b) => a - b);
+      retrieved.textContent = revisions.length ? `Retrieved policy revisions: ${revisions.join(", ")}` :
+        "No matching policy revisions retrieved";
+      line.append(retrieved);
+    }
     return line;
   }));
   $("comparison").hidden = !prior;
@@ -54,6 +70,7 @@ function render(report, prior = null) {
       + `Replay, revision ${after.revision}: ${actions[after.action]}${windowText(after)}.`;
   }
   $("record").textContent = `Audit report saved to Meko · run ${report.id}`;
+  $("download").href = `/api/run/${report.id}.json`;
   $("result").hidden = false;
   $("replay").hidden = false;
 }

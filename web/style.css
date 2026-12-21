@@ -33,6 +33,9 @@ button#correct { margin-top: .7rem; }
 .evidence { background: #f8ecda; }
 #action { font-size: 1.2rem; font-weight: 750; color: #263c2d; }
 #revision, .small { font-size: .8rem; margin-top: .35rem; }
+.report-footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem .8rem; margin-block-start: .65rem; }
+.report-footer a { color: var(--accent); font-size: .83rem; font-weight: 700; }
+#source-ids { overflow-wrap: anywhere; }
 #steps { margin: .5rem 0 0; padding-left: 1.2rem; }
 #steps li { margin-bottom: .6rem; padding-left: .25rem; font-size: .92rem; }
 #steps li small { display: block; color: var(--muted); overflow-wrap: anywhere; }
