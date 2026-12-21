@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "case": "L01",
+      "expected": "extend_hold",
+      "actual": "extend_hold",
+      "matched": true,
+      "prompt_tokens": 197
+    },
+    {
+      "case": "L02",
+      "expected": "refer_staff",
+      "actual": "refer_staff",
+      "matched": true,
+      "prompt_tokens": 195
+    },
+    {
+      "case": "L03",
+      "expected": "pickup_information",
+      "actual": "pickup_information",
+      "matched": true,
+      "prompt_tokens": 193
+    },
+    {
+      "case": "L04",
+      "expected": "refer_staff",
+      "actual": "refer_staff",
+      "matched": true,
+      "prompt_tokens": 196
+    },
+    {
+      "case": "L05",
+      "expected": "renew_loan",
+      "actual": "renew_loan",
+      "matched": true,
+      "prompt_tokens": 197
+    },
+    {
+      "case": "L06",
+      "expected": "refer_staff",
+      "actual": "refer_staff",
+      "matched": true,
+      "prompt_tokens": 194
+    },
+    {
+      "case": "L07",
+      "expected": "refer_staff",
+      "actual": "refer_staff",
+      "matched": true,
+      "prompt_tokens": 204
+    },
+    {
+      "case": "L08",
+      "expected": "pickup_information",
+      "actual": "pickup_information",
+      "matched": true,
+      "prompt_tokens": 194
+    },
+    {
+      "case": "L09",
+      "expected": "extend_hold",
+      "actual": "extend_hold",
+      "matched": true,
+      "prompt_tokens": 200
+    },
+    {
+      "case": "L10",
+      "expected": "refer_staff",
+      "actual": "refer_staff",
+      "matched": true,
+      "prompt_tokens": 194
+    },
+    {
+      "case": "L11",
+      "expected": "refer_staff",
+      "actual": "refer_staff",
+      "matched": true,
+      "prompt_tokens": 199
+    },
+    {
+      "case": "L12",
+      "expected": "renew_loan",
+      "actual": "renew_loan",
+      "matched": true,
+      "prompt_tokens": 198
+    }
+  ],
+  "correction": {
+    "prior_revision": 1,
+    "prior_days": 3,
+    "replay_revision": 2,
+    "replay_days": 5,
+    "trace_linked": true,
+    "decision_unchanged_in_prior_snapshot": true
+  }
+}

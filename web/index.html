@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source Relay · Library decisions</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="shell"><span class="brand">Source Relay</span><span class="tag">Synthetic library sandbox</span></div></header>
+<main class="shell">
+<section class="intro">
+<h1>Which rule did the agent use?</h1>
+<p>Route a library request, inspect the cited branch policy, and replay it after a correction.</p>
+</section>
+<div class="workspace">
+<section class="card controls" aria-labelledby="case-heading">
+<h2 id="case-heading">Library request</h2>
+<form id="case-form">
+<label for="example">Sample case</label><select id="example"></select>
+<label for="branch">Branch</label><select id="branch"><option>Birch</option><option>Maple</option></select>
+<label for="message">Patron request</label><textarea id="message" maxlength="600" rows="4" required></textarea>
+<div class="numbers">
+<label>Days left<input id="remaining" type="number" min="-31" max="60" required></label>
+<label>Extensions used<input id="extensions" type="number" min="0" max="20" required></label>
+<label>Renewals used<input id="renewals" type="number" min="0" max="20" required></label>
+</div>
+<label class="check"><input type="checkbox" id="waiting">Another patron is waiting</label>
+<button type="submit" class="primary">Run request</button>
+</form>
+<hr>
+<label for="history">Saved decisions</label><select id="history"><option value="">Choose a decision</option></select>
+<p class="small" id="correction-state" hidden>Birch revision 2 has been indexed.</p>
+<button id="correct" type="button">Index Birch revision 2</button>
+</section>
+<section class="card report" aria-labelledby="report-heading">
+<div class="report-top"><h2 id="report-heading">Decision record</h2><button id="replay" type="button" hidden>Replay with latest policy</button></div>
+<p id="status" role="status"></p>
+<div id="result" hidden>
+<div class="decision"><p id="action"></p><p id="reason"></p><p id="revision"></p></div>
+<div class="evidence" id="comparison" hidden></div>
+<h3>Agent activity</h3><ol id="steps"></ol>
+<details id="source"><summary>View cited policy passage</summary><pre id="quote"></pre></details>
+<p class="small" id="record"></p>
+</div>
+</section>
+</div>
+</main>
+</body></html>

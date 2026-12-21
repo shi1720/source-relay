@@ -1,0 +1,14 @@
+[
+  {"id":"L01","branch":"Birch","message":"Can I get a few extra days to pick up my reserved book?","days_remaining":1,"renewals":0,"extensions":0,"waiting":false,"expected":"extend_hold"},
+  {"id":"L02","branch":"Birch","message":"My reservation expired yesterday. Can you extend my pickup hold?","days_remaining":-1,"renewals":0,"extensions":0,"waiting":false,"expected":"refer_staff"},
+  {"id":"L03","branch":"Birch","message":"When does my reserved library book pickup window end?","days_remaining":4,"renewals":0,"extensions":0,"waiting":false,"expected":"pickup_information"},
+  {"id":"L04","branch":"Maple","message":"Could you extend the hold on my reserved item a little longer?","days_remaining":3,"renewals":0,"extensions":1,"waiting":false,"expected":"refer_staff"},
+  {"id":"L05","branch":"Maple","message":"I checked this book out last week. May I renew my loan?","days_remaining":3,"renewals":1,"extensions":0,"waiting":false,"expected":"renew_loan"},
+  {"id":"L06","branch":"Maple","message":"Can I renew the book I currently have on loan?","days_remaining":2,"renewals":0,"extensions":0,"waiting":true,"expected":"refer_staff"},
+  {"id":"L07","branch":"Birch","message":"I have already picked up this book and want to keep it another week. Can I renew the loan?","days_remaining":3,"renewals":1,"extensions":0,"waiting":false,"expected":"refer_staff"},
+  {"id":"L08","branch":"Maple","message":"How many days is a book kept ready before pickup?","days_remaining":5,"renewals":0,"extensions":0,"waiting":false,"expected":"pickup_information"},
+  {"id":"L09","branch":"Birch","message":"I cannot collect the book I reserved today. Could you extend the reservation pickup deadline?","days_remaining":0,"renewals":0,"extensions":0,"waiting":false,"expected":"extend_hold"},
+  {"id":"L10","branch":"Birch","message":"Is there somewhere to park a bicycle at the library?","days_remaining":1,"renewals":0,"extensions":0,"waiting":false,"expected":"refer_staff"},
+  {"id":"L11","branch":"Maple","message":"I missed the deadline to collect my hold. May I still pick it up?","days_remaining":-2,"renewals":0,"extensions":0,"waiting":false,"expected":"refer_staff"},
+  {"id":"L12","branch":"Birch","message":"Please renew the loan for my library book; it is still checked out.","days_remaining":5,"renewals":0,"extensions":0,"waiting":false,"expected":"renew_loan"}
+]
